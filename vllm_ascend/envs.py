@@ -97,6 +97,9 @@ env_variables: dict[str, Callable[[], Any]] = {
     # it will consume more NPU memory. If reducing NPU memory usage is a higher priority
     # for your DeepSeek W8A8 scene, then disable it.
     "VLLM_ASCEND_ENABLE_MLAPO": lambda: bool(int(os.getenv("VLLM_ASCEND_ENABLE_MLAPO", "1"))),
+    "VLLM_ASCEND_USE_NEW_QKV_RMSNORM_ROPE_IMPL": lambda: bool(
+        int(os.getenv("VLLM_ASCEND_USE_NEW_QKV_RMSNORM_ROPE_IMPL", "0"))
+    ),
     # Whether to enable weight cast format to FRACTAL_NZ.
     # 0: close nz;
     # 1: only quant case enable nz;
